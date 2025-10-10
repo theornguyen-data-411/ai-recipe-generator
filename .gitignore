@@ -27,5 +27,10 @@ dist-ssr
 # amplify
 node_modules
 .amplify
-# amplify_outputs*  # Comment out để commit file cho AWS Amplify
+amplify_outputs*
 amplifyconfiguration*
+
+# Environment variables
+.env
+.env.local
+.env.production
