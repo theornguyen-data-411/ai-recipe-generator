@@ -5,9 +5,24 @@ import { Amplify } from "aws-amplify";
 import type { Schema } from "../amplify/data/resource";
 import { generateClient } from "aws-amplify/data";
 import "@aws-amplify/ui-react/styles.css";
-import outputs from "../amplify_outputs.json";
 
-Amplify.configure(outputs);
+// Sử dụng environment variables thay vì file JSON
+const amplifyConfig = {
+  auth: {
+    user_pool_id: import.meta.env.VITE_USER_POOL_ID,
+    aws_region: import.meta.env.VITE_AWS_REGION || "ap-southeast-1",
+    user_pool_client_id: import.meta.env.VITE_USER_POOL_CLIENT_ID,
+    identity_pool_id: import.meta.env.VITE_IDENTITY_POOL_ID,
+  },
+  data: {
+    url: import.meta.env.VITE_GRAPHQL_ENDPOINT,
+    aws_region: import.meta.env.VITE_AWS_REGION || "ap-southeast-1",
+    api_key: import.meta.env.VITE_API_KEY,
+    default_authorization_type: "API_KEY"
+  }
+};
+
+Amplify.configure(amplifyConfig);
 
 const amplifyClient = generateClient<Schema>();
 function App() {

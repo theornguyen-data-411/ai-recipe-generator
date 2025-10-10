@@ -7,9 +7,9 @@ export default defineConfig({
   build: {
     rollupOptions: {
       external: (id) => {
-        // External Rollup native modules và AWS Amplify packages (trừ amplify_outputs.json)
+        // External Rollup native modules và AWS Amplify packages
         if (id.includes('@rollup/rollup-linux') || 
-            (id.includes('@aws-amplify/') && !id.includes('amplify_outputs.json'))) {
+            id.includes('@aws-amplify/')) {
           return true
         }
         return false
