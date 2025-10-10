@@ -10,7 +10,7 @@ import outputs from "../amplify_outputs.json";
 Amplify.configure(outputs);
 
 const amplifyClient = generateClient<Schema>();
- function App() {
+function App() {
   const [result, setResult] = useState<string>("");
   const [loading, setLoading] = useState(false);
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -18,8 +18,7 @@ const amplifyClient = generateClient<Schema>();
     setLoading(true);
     try {
       const formData = new FormData(event.currentTarget);
-      const { data, errors } = await 
-amplifyClient.queries.askBedrock({
+      const { data, errors } = await (amplifyClient as any).queries.askBedrock({
         ingredients: [formData.get("ingredients")?.toString() || ""],
       });
       if (!errors) {
@@ -43,8 +42,7 @@ amplifyClient.queries.askBedrock({
         </h1>
         <p className="description">
           Simply type a few ingredients using the format ingredient1,
-          ingredient2, etc., and Recipe AI will generate an all-new 
-recipe on
+          ingredient2, etc., and Recipe AI will generate an all-new recipe on
           demand...
         </p>
       </div>
@@ -77,5 +75,5 @@ recipe on
       </div>
     </div>
   );
- }
- export default App
+}
+export default App;

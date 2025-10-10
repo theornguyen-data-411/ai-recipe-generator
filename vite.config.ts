@@ -7,8 +7,9 @@ export default defineConfig({
   build: {
     rollupOptions: {
       external: (id) => {
-        // Tránh lỗi với Rollup native modules
-        if (id.includes('@rollup/rollup-linux')) {
+        // Tránh lỗi với Rollup native modules và AWS Amplify packages
+        if (id.includes('@rollup/rollup-linux') || 
+            id.includes('@aws-amplify/')) {
           return true
         }
         return false
