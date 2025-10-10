@@ -6,21 +6,37 @@
  import { generateClient } from "aws-amplify/data";
 import "@aws-amplify/ui-react/styles.css";
 
-// Fallback: Sử dụng hardcoded config nếu environment variables không có
+// Sử dụng environment variables - bảo mật hơn
 const amplifyConfig = {
   auth: {
-    user_pool_id: import.meta.env.VITE_USER_POOL_ID || "ap-southeast-1_Q4MQlAeMe",
-    user_pool_client_id: import.meta.env.VITE_USER_POOL_CLIENT_ID || "600f0k53mcespe314hl0b4f2oh",
-    identity_pool_id: import.meta.env.VITE_IDENTITY_POOL_ID || "ap-southeast-1:c6ea0776-a739-461b-94e5-69d0567147b8",
+    user_pool_id: import.meta.env.VITE_USER_POOL_ID,
+    user_pool_client_id: import.meta.env.VITE_USER_POOL_CLIENT_ID,
+    identity_pool_id: import.meta.env.VITE_IDENTITY_POOL_ID,
     aws_region: import.meta.env.VITE_AWS_REGION || "ap-southeast-1"
   },
   data: {
-    url: import.meta.env.VITE_GRAPHQL_ENDPOINT || "https://xluelm4t5rgdjfkcd44oqwey7q.appsync-api.ap-southeast-1.amazonaws.com/graphql",
-    api_key: import.meta.env.VITE_API_KEY || "da2-m32m25bwvzfrfao2zejstkzzt4",
+    url: import.meta.env.VITE_GRAPHQL_ENDPOINT,
+    api_key: import.meta.env.VITE_API_KEY,
     aws_region: import.meta.env.VITE_AWS_REGION || "ap-southeast-1",
     default_authorization_type: "API_KEY"
   }
 };
+
+// Kiểm tra xem có đủ environment variables không
+const requiredEnvVars = [
+  'VITE_USER_POOL_ID',
+  'VITE_USER_POOL_CLIENT_ID', 
+  'VITE_IDENTITY_POOL_ID',
+  'VITE_GRAPHQL_ENDPOINT',
+  'VITE_API_KEY'
+];
+
+const missingVars = requiredEnvVars.filter(varName => !import.meta.env[varName]);
+
+if (missingVars.length > 0) {
+  console.error('Missing required environment variables:', missingVars);
+  throw new Error('AWS Amplify configuration is incomplete. Please check environment variables.');
+}
 
 Amplify.configure(amplifyConfig);
  const amplifyClient = generateClient<Schema>({
