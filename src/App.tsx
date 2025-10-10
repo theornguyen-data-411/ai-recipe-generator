@@ -6,17 +6,7 @@
  import { generateClient } from "aws-amplify/data";
 import "@aws-amplify/ui-react/styles.css";
 
-// Debug: Kiểm tra environment variables
-console.log('Environment variables:', {
-  VITE_USER_POOL_ID: import.meta.env.VITE_USER_POOL_ID ? 'SET' : 'MISSING',
-  VITE_USER_POOL_CLIENT_ID: import.meta.env.VITE_USER_POOL_CLIENT_ID ? 'SET' : 'MISSING',
-  VITE_IDENTITY_POOL_ID: import.meta.env.VITE_IDENTITY_POOL_ID ? 'SET' : 'MISSING',
-  VITE_GRAPHQL_ENDPOINT: import.meta.env.VITE_GRAPHQL_ENDPOINT ? 'SET' : 'MISSING',
-  VITE_API_KEY: import.meta.env.VITE_API_KEY ? 'SET' : 'MISSING',
-  VITE_AWS_REGION: import.meta.env.VITE_AWS_REGION || 'ap-southeast-1'
-});
-
-// Sử dụng environment variables
+// Sử dụng environment variables thay vì file JSON
 const amplifyConfig = {
   auth: {
     user_pool_id: import.meta.env.VITE_USER_POOL_ID,
@@ -31,8 +21,6 @@ const amplifyConfig = {
     default_authorization_type: "API_KEY"
   }
 };
-
-console.log('Amplify config:', amplifyConfig);
 
 Amplify.configure(amplifyConfig);
  const amplifyClient = generateClient<Schema>({
