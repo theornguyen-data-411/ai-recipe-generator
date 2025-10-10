@@ -6,17 +6,17 @@
  import { generateClient } from "aws-amplify/data";
 import "@aws-amplify/ui-react/styles.css";
 
-// Sử dụng environment variables thay vì file JSON
+// Fallback: Sử dụng hardcoded config nếu environment variables không có
 const amplifyConfig = {
   auth: {
-    user_pool_id: import.meta.env.VITE_USER_POOL_ID,
-    user_pool_client_id: import.meta.env.VITE_USER_POOL_CLIENT_ID,
-    identity_pool_id: import.meta.env.VITE_IDENTITY_POOL_ID,
+    user_pool_id: import.meta.env.VITE_USER_POOL_ID || "ap-southeast-1_Q4MQlAeMe",
+    user_pool_client_id: import.meta.env.VITE_USER_POOL_CLIENT_ID || "600f0k53mcespe314hl0b4f2oh",
+    identity_pool_id: import.meta.env.VITE_IDENTITY_POOL_ID || "ap-southeast-1:c6ea0776-a739-461b-94e5-69d0567147b8",
     aws_region: import.meta.env.VITE_AWS_REGION || "ap-southeast-1"
   },
   data: {
-    url: import.meta.env.VITE_GRAPHQL_ENDPOINT,
-    api_key: import.meta.env.VITE_API_KEY,
+    url: import.meta.env.VITE_GRAPHQL_ENDPOINT || "https://xluelm4t5rgdjfkcd44oqwey7q.appsync-api.ap-southeast-1.amazonaws.com/graphql",
+    api_key: import.meta.env.VITE_API_KEY || "da2-m32m25bwvzfrfao2zejstkzzt4",
     aws_region: import.meta.env.VITE_AWS_REGION || "ap-southeast-1",
     default_authorization_type: "API_KEY"
   }
