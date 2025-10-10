@@ -24,10 +24,47 @@ a:hover {
 
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
+  padding: 0;
   min-width: 320px;
   min-height: 100vh;
+  background-color: #ffffff;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* Custom styling cho AWS Amplify Authenticator */
+[data-amplify-authenticator] {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Container chính của form */
+[data-amplify-authenticator] > div {
+  width: 100%;
+  max-width: 400px;
+  margin: 0;
+  transform: translateY(0);
+}
+
+/* Đảm bảo form được căn giữa đẹp mắt */
+[data-amplify-authenticator] [data-amplify-form] {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  border-radius: 8px;
+  background: white;
+  padding: 24px;
+  margin: 0;
 }
 
 h1 {
