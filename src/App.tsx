@@ -1,31 +1,15 @@
- import { useState, type FormEvent } from "react";
- import { Loader, Placeholder } from "@aws-amplify/ui-react";
- import "./App.css";
- import { Amplify } from "aws-amplify";
- import type { Schema } from "../amplify/data/resource";
- import { generateClient } from "aws-amplify/data";
+import { useState, type FormEvent } from "react";
+import { Loader, Placeholder } from "@aws-amplify/ui-react";
+import "./App.css";
+import { Amplify } from "aws-amplify";
+import type { Schema } from "../amplify/data/resource";
+import { generateClient } from "aws-amplify/data";
 import "@aws-amplify/ui-react/styles.css";
+import outputs from "../amplify_outputs.json";
 
-// Sử dụng environment variables thay vì file JSON
-const amplifyConfig = {
-  auth: {
-    user_pool_id: import.meta.env.VITE_USER_POOL_ID,
-    user_pool_client_id: import.meta.env.VITE_USER_POOL_CLIENT_ID,
-    identity_pool_id: import.meta.env.VITE_IDENTITY_POOL_ID,
-    aws_region: import.meta.env.VITE_AWS_REGION || "ap-southeast-1"
-  },
-  data: {
-    url: import.meta.env.VITE_GRAPHQL_ENDPOINT,
-    api_key: import.meta.env.VITE_API_KEY,
-    aws_region: import.meta.env.VITE_AWS_REGION || "ap-southeast-1",
-    default_authorization_type: "API_KEY"
-  }
-};
+Amplify.configure(outputs);
 
-Amplify.configure(amplifyConfig);
- const amplifyClient = generateClient<Schema>({
-  authMode: "userPool",
- });
+const amplifyClient = generateClient<Schema>();
  function App() {
   const [result, setResult] = useState<string>("");
   const [loading, setLoading] = useState(false);
